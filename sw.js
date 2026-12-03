@@ -1,4 +1,4 @@
-const C='sr56-v6-4', A=['./','./index.html','./styles.css','./data.js','./app.js','./route-map.js','./manifest.json','./icon.svg'];
+const C='sr56-v6-5', A=['./','./index.html','./styles.css','./data.js','./app.js','./route-map.js','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(A.map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('sr56-')&&k!==C).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
